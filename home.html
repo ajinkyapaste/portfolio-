@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ajinkya Santosh Paste — Portfolio</title>
+  <meta name="description" content="Professional portfolio — Home, Projects, About, Contact, Queries" />
+  <style>
+    :root{
+      --bg:#0a0f1f; 
+      --card:#0f192f; 
+      --muted:#a0b9ff; 
+      --accent:#3b82f6; 
+      --glass: rgba(255,255,255,0.05);
+      --radius:12px; 
+      --max-width:1100px; 
+      --gap:18px; 
+      --nav-height:70px;
+      --ff: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;padding:0; font-family:var(--ff); background:linear-gradient(180deg,#02050f 0%, #0a0f1f 100%); color:#e6eef8; -webkit-font-smoothing:antialiased;
+      line-height:1.5; transition: all 0.3s ease;
+    }
+    .container{max-width:var(--max-width); margin:30px auto; padding:28px;}
+    
+    /* NAV */
+    header{position:sticky; top:12px; z-index:40}
+    .nav{display:flex; align-items:center; justify-content:space-between; gap:12px; background:var(--glass); backdrop-filter:blur(10px); padding:10px 16px; border-radius:14px; transition: all 0.3s ease;}
+    .nav.open{box-shadow:0 10px 40px rgba(0,0,0,0.6);}
+    .brand{display:flex;align-items:center;gap:10px}
+    .logo{width:46px;height:46px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#1e40af);display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff; font-size:18px; transition: transform 0.3s ease;}
+    .logo:hover{transform: rotate(10deg);}
+    nav ul{display:flex; gap:8px; list-style:none; padding:0;margin:0; align-items:center}
+    nav a{color:var(--muted); text-decoration:none; padding:8px 12px; border-radius:8px; font-weight:600; transition: 0.3s;}
+    nav a:hover{color:#fff; background:rgba(59,130,246,0.2);}
+    
+    /* Dropdown */
+    .dropdown{position:relative}
+    .drop-btn{display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+    .menu{position:absolute; top:46px; right:0; min-width:200px; background:var(--card); border-radius:10px; box-shadow:0 10px 30px rgba(0,0,0,0.7); padding:8px; display:none; transition: all 0.3s;}
+    .menu a{display:block; padding:10px 12px; color:var(--muted); border-radius:8px; transition: 0.3s;}
+    .menu a:hover{color:#fff; background:rgba(59,130,246,0.2);}
+    .dropdown.open .menu{display:block}
+    
+    /* Responsive burger */
+    .burger{display:none; cursor:pointer; padding:8px; border-radius:8px}
+    .burger span{display:block;width:22px;height:2px;background:var(--muted); margin:4px 0; transition: all 0.3s;}
+    @media (max-width:880px){
+      nav ul{display:none}
+      .burger{display:block}
+      .nav.open nav ul{display:flex; position:absolute; top:calc(var(--nav-height) + 20px); right:12px; flex-direction:column; background:var(--card); padding:12px; border-radius:10px;}
+    }
+    
+    /* HERO */
+    .hero{display:grid; grid-template-columns:1fr 380px; gap:28px; align-items:center; margin-top:26px}
+    .card{background:linear-gradient(180deg, rgba(59,130,246,0.1), rgba(0,0,0,0.2)); padding:22px; border-radius:var(--radius); box-shadow:0 8px 40px rgba(0,0,0,0.7); transition: all 0.3s;}
+    .card:hover{transform: translateY(-5px); box-shadow:0 12px 50px rgba(59,130,246,0.6);}
+    .hero h1{margin:0 0 12px 0; font-size:32px; color:#3b82f6;}
+    .muted{color:var(--muted); font-size:0.95rem}
+    .skills{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+    .chip{padding:8px 10px;border-radius:999px;background:rgba(59,130,246,0.1);font-weight:600;color:#e0f2fe; transition: all 0.3s;}
+    .chip:hover{background:rgba(59,130,246,0.25); transform: scale(1.05);}
+    
+    /* PROJECTS */
+    .projects-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
+    .project{padding:14px; border-radius:10px; background:linear-gradient(180deg, rgba(59,130,246,0.05), rgba(0,0,0,0.1)); transition: all 0.3s;}
+    .project:hover{transform: translateY(-5px); box-shadow:0 12px 40px rgba(59,130,246,0.5);}
+    .project h3{margin:0 0 6px 0; color:#3b82f6;}
+    .project p{margin:0;color:var(--muted); font-size:0.95rem}
+    .project img{width:100%; border-radius:10px; margin-top:8px; transition: all 0.3s;}
+    .project img:hover{transform: scale(1.03);}
+    .project .tags{margin-top:8px; display:flex;gap:8px; flex-wrap:wrap}
+    .tag{padding:6px 8px;border-radius:8px;background:rgba(59,130,246,0.1);color:#e0f2fe; font-weight:600; font-size:0.85rem; transition: 0.3s;}
+    .tag:hover{background:rgba(59,130,246,0.3);}
+    
+    @media (max-width:1100px){ .projects-grid{grid-template-columns:repeat(2,1fr)} }
+    @media (max-width:640px){ .hero{grid-template-columns:1fr; } .projects-grid{grid-template-columns:1fr} }
+    
+    /* ABOUT */
+    .about{display:grid; grid-template-columns:1fr 320px; gap:18px; align-items:start}
+    .profile-photo{width:100%; height:320px; border-radius:12px; background:linear-gradient(135deg,#1e3a8a,#0f1724); display:flex;align-items:center;justify-content:center; font-size:22px; color:var(--muted); overflow:hidden; transition: all 0.3s;}
+    .profile-photo img{width:100%; height:100%; object-fit:cover; border-radius:12px; transition: transform 0.3s;}
+    .profile-photo img:hover{transform: scale(1.05);}
+    
+    /* CONTACT */
+    .contact .card{padding:25px; max-width:500px; margin-top:12px; background:linear-gradient(180deg, rgba(59,130,246,0.05), rgba(0,0,0,0.2)); box-shadow:0 8px 30px rgba(0,0,0,0.7);}
+    
+    /* helper */
+    .row{display:flex;gap:12px}
+    .mb{margin-bottom:12px}
+    .center{display:flex;align-items:center;justify-content:center}
+    footer{margin:36px 0 80px 0; text-align:center; color:var(--muted)}
+    .toast{position:fixed; right:20px; bottom:20px; background:#042c1e;color:#dffbf0;padding:12px 16px;border-radius:10px; box-shadow:0 8px 30px rgba(2,6,23,0.6); display:none}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="nav" style="--nav-height:70px">
+        <div class="brand">
+          <div class="logo">AP</div>
+          <div>
+            <div style="font-weight:800">Ajinkya Santosh Paste</div>
+            <div class="small">Fullstack • ML enthusiast • Designer</div>
+          </div>
+        </div>
+        <div class="burger" onclick="toggleMenu(this)">
+          <span></span><span></span><span></span>
+        </div>
+        <nav>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li class="dropdown" id="projectsDrop">
+              <div class="drop-btn" onclick="toggleDropdown('projectsDrop')">Projects ▾</div>
+              <div class="menu">
+                <a href="#projects">All Projects</a>
+                <a href="#project-1">Project A</a>
+                <a href="#project-2">Project B</a>
+                <a href="#project-3">Project C</a>
+              </div>
+            </li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="#queries">Queries</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <!-- HERO / HOME -->
+    <section id="home" class="hero">
+      <div class="card">
+        <h1>Hi — I'm Ajinkya</h1>
+        <div class="muted">An Information Technology student with strong skills in machine learning and full-stack web development. Experienced in creating intelligent digital solutions and enhancing project outcomes through effective visual communication, technical expertise, and modern design tools. Seeking a challenging Full-Stack Developer role to apply technical skills, build high-quality applications, and grow in the web-development field</div>
+        <div class="skills">
+          <div class="chip">Django</div>
+          <div class="chip">MongoDB</div>
+          <div class="chip">Python</div>
+          <div class="chip">Machine Learning</div>
+          <div class="chip">SQL</div>
+        </div>
+      </div>
+      <aside>
+        <div class="card">
+          <div class="profile-photo"><img src="profile.jpg" alt="Profile Photo"></div>
+          <div style="margin-top:12px">
+            <div class="small">Contact</div>
+            <div style="font-weight:700">ajinkyapaste1@gmail.com</div>
+            <div class="small">+91 8767512785</div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" style="margin-top:24px">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+        <h2 style="margin:0">Projects</h2>
+        <div class="small">A selection of recent work</div>
+      </div>
+      <div class="projects-grid">
+        <article class="project" id="project-1">
+          <h3>Project A — Exam Portal (Django)</h3>
+          <p>Developed a full-stack Exam Portal using Django, enabling students to register, log in, and take online tests.
+Implemented secure user authentication with Django’s built-in auth system.
+Designed dashboard interfaces for students and admins to manage exams, view results, and control test content.
+Built exam creation and question management modules allowing admins to add/edit MCQs, timings, and marks.</p>
+          <img src="project-a.png" alt="Project A Screenshot">
+          <div class="tags"><span class="tag">Django</span><span class="tag">Blockchain</span><span class="tag">Machine Learning</span></div>
+        </article>
+        <article class="project" id="project-2">
+          <h3>Project B — Agentic AI in Data Analysis</h3>
+          <p>Developed an Agentic AI–powered data analytics platform using Django, capable of automatically analyzing datasets and generating actionable insights.
+Implemented a Random Forest machine learning model for prediction and classification tasks.
+Built a clean, interactive frontend with seamless data upload and visualization.
+Integrated automated agentic layer providing data-driven recommendations.</p>
+          <img src="project-b.png" alt="Project B Screenshot">
+          <div class="tags"><span class="tag">Python</span><span class="tag">Django</span><span class="tag">Machine Learning</span></div>
+        </article>
+        <article class="project" id="project-3">
+          <h3>Image Capturing</h3>
+          <p>Designed and developed using HTML, CSS, JS frontend, DeepSeek model backend.
+Sends the image to DeepSeek-R1 (8B) for recognition and text generation.
+Extracts object info, descriptions, and stores results in database.</p>
+          <img src="project-c.jpeg" alt="Project C Screenshot">
+          <div class="tags"><span class="tag">Python</span><span class="tag">DeepSeek</span><span class="tag">HTML,CSS,JS</span></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" style="margin-top:28px">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h2 style="margin:0">About</h2>
+        <div class="small">Short bio & strengths</div>
+      </div>
+      <div class="about" style="margin-top:16px">
+        <div class="card">
+          <h3>About me</h3>
+          <p class="muted">I am a student of Information Technology skilled in machine learning, web development and product design. I enjoy building end-to-end systems that make complex data accessible.</p>
+          <ul style="margin-top:12px;color:var(--muted)">
+            <li>Experienced with Django, React and REST APIs</li>
+            <li>Worked on ML models for classification and forecasting</li>
+            <li>1st Rank in Avishkar Compition "TourSmart: Your Intelligent Traveling Companion"</li>
+            <li>Strong problem-solving and communication skills</li>
+            <li>SIH winner at college level competition "TourSmart"</li>
+            <li>Finalist at Hack2Hire International Hackathon AI-based Recommendation System</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Skills & Tools</h3>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div><strong>Languages:</strong> Python, JavaScript, SQL</div>
+            <div><strong>Frameworks:</strong> Django, Flask</div>
+            <div><strong>Data:</strong> Pandas, NumPy, Scikit-learn, TensorFlow</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="contact">
+      <h2>Contact</h2>
+      <div class="card">
+        <p><strong>Email:</strong> ajinkyapaste18@gmail.com</p>
+        <p><strong>Phone:</strong> +91 8767512785</p>
+        <p><strong>Location:</strong> Mumbai, Pune</p>
+        <p><strong>Availability:</strong> Immediate</p>
+      </div>
+    </section>
+
+    <!-- QUERIES -->
+    <section id="queries" style="margin-top:28px">
+      <h2>Queries</h2>
+      <div class="card" style="margin-top:12px">
+        <form id="queryForm" onsubmit="handleQuery(event)">
+          <div class="mb small">This form stores queries locally in the browser (for demo). Replace with server endpoint to persist.</div>
+          <input type="text" id="q-name" placeholder="Your name" required />
+          <input type="email" id="q-email" placeholder="Your email" required />
+          <textarea id="q-message" rows="4" placeholder="Your query or feedback" required></textarea>
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div class="small">Queries will show below after submission</div>
+            <button class="primary">Submit Query</button>
+          </div>
+        </form>
+        <div id="queriesList" style="margin-top:12px"></div>
+      </div>
+    </section>
+
+    <footer>
+      © <span id="year"></span> Ajinkya Santosh Paste <span class="small">-</span>
+    </footer>
+    <div class="toast" id="toast">Message sent</div>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    function toggleDropdown(id){ const el = document.getElementById(id); el.classList.toggle('open'); }
+    function toggleMenu(el){ document.querySelector('.nav').classList.toggle('open'); el.classList.toggle('open'); }
+    function showToast(msg){ const t = document.getElementById('toast'); t.textContent=msg; t.style.display='block'; setTimeout(()=>t.style.display='none',3000); }
+    function handleQuery(e){e.preventDefault(); const name=document.getElementById('q-name').value, email=document.getElementById('q-email').value, message=document.getElementById('q-message').value; const div=document.createElement('div'); div.textContent=`${name} (${email}): ${message}`; div.style.padding='6px 0'; document.getElementById('queriesList').appendChild(div); e.target.reset(); showToast('Query stored locally!');}
+  </script>
+</body>
+</html>
